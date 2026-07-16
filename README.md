@@ -10,8 +10,8 @@ CloudVault — Secure Cloud File Storage Platform
 CloudVault is a cloud-based file storage application that allows authenticated users to upload, manage, search, download, and delete their personal files using Supabase Cloud Storage.
 
 ## Features
- User authentication
- Secure file upload
+ -User authentication
+ -Secure file upload
  File size validation
  File type validation
  Duplicate file handling
