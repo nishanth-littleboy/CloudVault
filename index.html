@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CloudVault - Professional Cloud Storage</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="container">
+        <header>
+            <div class="brand">
+                <span class="brand-icon">☁️</span>
+                <div class="brand-info">
+                    <h1>CloudVault</h1>
+                    <p>Secure Cloud File Storage</p>
+                </div>
+            </div>
+            <div class="user-profile" id="userProfile" style="display: none;">
+                <span class="user-email" id="userEmail"></span>
+                <button class="btn-logout" id="logoutBtn" title="Logout">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+                        <polyline points="16 17 21 12 16 7" />
+                        <line x1="21" y1="12" x2="9" y2="12" />
+                    </svg>
+                    <span>Logout</span>
+                </button>
+            </div>
+        </header>
+
+        <div id="authContainer" class="auth-container glass-card" style="display: none;">
+            <div class="auth-header">
+                <h2>Welcome to CloudVault</h2>
+                <p>Sign in or create an account to manage your files</p>
+            </div>
+
+            <div class="auth-tabs">
+                <button type="button" id="tabLogin" class="auth-tab active">Login</button>
+                <button type="button" id="tabSignup" class="auth-tab">Sign Up</button>
+            </div>
+
+            <form id="authForm" class="auth-form">
+                <div class="form-group">
+                    <label for="authEmail">Email Address</label>
+                    <input type="email" id="authEmail" class="form-input" required placeholder="name@example.com">
+                </div>
+
+                <div class="form-group">
+                    <label for="authPassword">Password</label>
+                    <input type="password" id="authPassword" class="form-input" required placeholder="••••••••"
+                        minlength="6">
+                </div>
+
+                <div class="form-group" id="confirmPasswordGroup" style="display: none;">
+                    <label for="authConfirmPassword">Confirm Password</label>
+                    <input type="password" id="authConfirmPassword" class="form-input" placeholder="••••••••"
+                        minlength="6">
+                </div>
+
+                <div id="authAlert" class="auth-alert" style="display: none;"></div>
+
+                <button type="submit" id="authSubmitBtn" class="btn btn-primary">
+                    <span>Login</span>
+                </button>
+            </form>
+        </div>
+
+        <div class="dashboard-grid" id="dashboardGrid" style="display: none;">
+
+            <!-- Summary Stats Cards (Full Width) -->
+            <div class="stats-grid">
+                <div class="glass-card stat-card">
+                    <div class="stat-icon-wrapper stat-blue">
+                        <span class="stat-icon">📊</span>
+                    </div>
+                    <div class="stat-info">
+                        <h3>Total Files</h3>
+                        <p id="statTotalFiles">0</p>
+                    </div>
+                </div>
+                <div class="glass-card stat-card">
+                    <div class="stat-icon-wrapper stat-green">
+                        <span class="stat-icon">💾</span>
+                    </div>
+                    <div class="stat-info">
+                        <h3>Storage Used</h3>
+                        <p id="statStorageUsed">0 Bytes</p>
+                    </div>
+                </div>
+                <div class="glass-card stat-card">
+                    <div class="stat-icon-wrapper stat-purple">
+                        <span class="stat-icon">🕒</span>
+                    </div>
+                    <div class="stat-info">
+                        <h3>Recent Upload</h3>
+                        <p id="statRecentUpload" class="stat-text-small">No uploads yet</p>
+                    </div>
+                </div>
+            </div>
+
+            <aside class="glass-card">
+                <h2 class="card-title">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                        <polyline points="17 8 12 3 7 8" />
+                        <line x1="12" y1="3" x2="12" y2="15" />
+                    </svg>
+                    Upload Manager
+                </h2>
+
+                <div class="upload-zone" id="uploadZone">
+                    <span class="upload-icon">📁</span>
+                    <p><strong>Click to browse</strong> or drag file here</p>
+                    <span>Any file size up to 50MB</span>
+                    <input type="file" id="fileInput">
+                </div>
+
+                <div class="selected-file-info" id="selectedFileInfo">
+                    <span class="selected-file-name">filename.txt</span>
+                </div>
+
+                <button class="btn btn-primary" id="uploadBtn">
+                    <span>Upload File</span>
+                </button>
+            </aside>
+
+            <!-- Right Panel: Search, Filter, Sort & File Grid -->
+            <main class="glass-card">
+                <!-- Controls Bar -->
+                <div class="controls-bar">
+                    <!-- Search Bar -->
+                    <div class="search-container">
+                        <input type="text" id="searchInput" class="search-input" placeholder="Search files by name...">
+                        <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="11" cy="11" r="8" />
+                            <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                        </svg>
+                    </div>
+
+                    <!-- Filter & Sort Dropdowns -->
+                    <div class="filter-sort-container">
+                        <select id="fileTypeFilter" class="select-control">
+                            <option value="all">All File Types</option>
+                            <option value="pdf">PDF Documents</option>
+                            <option value="image">Image Files</option>
+                            <option value="video">Video Files</option>
+                            <option value="audio">Audio Files</option>
+                            <option value="doc">Documents</option>
+                            <option value="code">Code Files</option>
+                            <option value="archive">Archives</option>
+                        </select>
+
+                        <select id="fileSort" class="select-control">
+                            <option value="newest">Newest First</option>
+                            <option value="oldest">Oldest First</option>
+                            <option value="name">Name (A-Z)</option>
+                            <option value="size">Size (Largest)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <h2 class="card-title" style="justify-content: space-between;">
+                    <span>My Files</span>
+                    <span id="fileCount" style="font-size: 0.85rem; color: var(--text-muted); font-weight: normal;">0
+                        files</span>
+                </h2>
+
+                <!-- File Cards Grid -->
+                <div id="fileList" class="files-grid">
+                    <!-- Cards will be injected dynamically -->
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Toast Notifications Container -->
+    <div id="toastContainer"></div>
+
+    <!-- Supabase JS Library -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <!-- Custom Scripts -->
+    <script src="script.js"></script>
+</body>
+
+</html>
