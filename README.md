@@ -1,15 +1,15 @@
 # CloudVault
 CloudVault is a cloud-based file storage application that allows authenticated users to upload, manage, search, download, and delete their personal files using Supabase Cloud Storage.
 
-# Project Name
+## Project Name
 
 CloudVault — Secure Cloud File Storage Platform
 
-# Description
+## Description
 
 CloudVault is a cloud-based file storage application that allows authenticated users to upload, manage, search, download, and delete their personal files using Supabase Cloud Storage.
 
-# Features
+## Features
  User authentication
  Secure file upload
  File size validation
@@ -23,13 +23,13 @@ CloudVault is a cloud-based file storage application that allows authenticated u
  Row Level Security
  Responsive dashboard
  
-# Technology Stack
+## Technology Stack
 Frontend:
-HTML
-CSS
-JavaScript
+- HTML
+- CSS
+- JavaScript
 
 Cloud Backend:
-Supabase Authentication
-Supabase Storage
-Supabase Row Level Security
+- Supabase Authentication
+- Supabase Storage
+- Supabase Row Level Security
